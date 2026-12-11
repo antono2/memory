@@ -77,7 +77,8 @@ fn test_synchronized_range_allocator_holds_distinct_live_ranges() {
 		release <- true
 	}
 	for _ in 0 .. synchronized_worker_count {
-		assert <-done
+		completed := <-done
+		assert completed
 	}
 	threads.wait()
 	assert allocator.stats().used == 0
@@ -120,7 +121,8 @@ fn test_synchronized_buddy_allocator_holds_distinct_live_blocks() {
 		release <- true
 	}
 	for _ in 0 .. synchronized_worker_count {
-		assert <-done
+		completed := <-done
+		assert completed
 	}
 	threads.wait()
 	assert allocator.stats().reserved == 0
@@ -140,8 +142,10 @@ fn test_synchronized_allocators_remain_consistent_under_churn() {
 		buddy_threads << spawn synchronized_buddy_churn_worker(mut buddies, worker, buddy_done)
 	}
 	for _ in 0 .. synchronized_worker_count {
-		assert <-range_done
-		assert <-buddy_done
+		range_completed := <-range_done
+		assert range_completed
+		buddy_completed := <-buddy_done
+		assert buddy_completed
 	}
 	range_threads.wait()
 	buddy_threads.wait()
