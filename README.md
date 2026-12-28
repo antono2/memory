@@ -47,6 +47,9 @@ they are ready to update their imports.
 
 See [API stability and support](STABILITY.md) for the 1.x compatibility,
 threading, ownership-token and compiler-support guarantees.
+For a first run from the source checkout, use `v run examples/object_pool`
+to see objects acquired and returned to their pool. The [examples](#examples)
+section covers the other allocator types.
 
 ## Choosing an allocator
 
